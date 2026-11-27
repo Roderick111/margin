@@ -1,0 +1,123 @@
+.margin-sidebar {
+  --margin-paper: #f9f8f5;
+  --margin-card: #f2efe8;
+  --margin-ink: #2c2b28;
+  --margin-muted: #6d665b;
+  --margin-line: #d9d3c9;
+  --margin-language: #825623;
+  --margin-expression: #496574;
+  --margin-selected: #e8dfce;
+  background: var(--margin-paper);
+  color: var(--margin-ink);
+  min-height: 100%;
+  padding: 16px 12px 24px;
+}
+.theme-dark .margin-sidebar {
+  --margin-paper: #252422;
+  --margin-card: #2d2b27;
+  --margin-ink: #eae5db;
+  --margin-muted: #bdb4a7;
+  --margin-line: #4d4840;
+  --margin-language: #d4a569;
+  --margin-expression: #a7c2ce;
+  --margin-selected: #443b30;
+}
+.margin-sidebar p { margin: 0; }
+.margin-header, .margin-actions, .margin-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 10px;
+}
+.margin-header { align-items: center; gap: 6px; }
+.margin-sidebar button { padding: 4px 9px; height: auto; min-height: 26px; font-size: var(--font-ui-smaller); }
+.margin-sidebar .margin-muted { color: var(--margin-muted); font-size: var(--font-ui-smaller); margin-top: 9px; }
+.margin-sidebar .margin-primary { font-weight: 650; }
+.margin-feed { display: grid; gap: 10px; }
+.margin-card, .margin-job {
+  display: grid;
+  gap: 7px;
+  padding: 10px;
+  border: 1px solid var(--margin-line);
+  border-radius: 6px;
+  overflow-wrap: anywhere;
+}
+.margin-job { margin-top: 12px; justify-items: start; }
+.margin-card[data-selected="true"] {
+  border-color: var(--margin-language);
+  background: var(--margin-selected);
+}
+.margin-card-header { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+.margin-sidebar .margin-dismiss {
+  flex: 0 0 27px;
+  padding: 0;
+  min-height: 27px;
+  font-size: 19px;
+  line-height: 1;
+  background: transparent;
+  box-shadow: none;
+  color: var(--margin-muted);
+}
+.margin-sidebar .margin-dismiss:hover { background: var(--margin-card); color: var(--margin-ink); }
+.margin-actions button { justify-self: start; background: transparent; box-shadow: none; padding-inline: 0; color: var(--margin-muted); }
+.margin-actions button:hover { text-decoration: underline; }
+.cm-editor .margin-mark { cursor: pointer; }
+.margin-meta {
+  color: var(--margin-muted);
+  font-size: calc(var(--font-ui-smaller) - 1px);
+  letter-spacing: .045em;
+  text-transform: uppercase;
+}
+.margin-category { color: var(--margin-expression); font-weight: 650; }
+.margin-card[data-category="error"] .margin-category,
+.margin-card[data-category="usage"] .margin-category { color: var(--margin-language); }
+.margin-card .margin-observation { font-size: var(--font-ui-small); line-height: 1.45; }
+.margin-card .margin-quote {
+  appearance: none;
+  justify-content: flex-start;
+  justify-self: start;
+  background: transparent;
+  box-shadow: none;
+  text-align: left;
+  font: italic 14px/1.5 Georgia, serif;
+  color: var(--margin-muted);
+  white-space: pre-wrap;
+  padding: 0;
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.margin-details { display: grid; gap: 6px; }
+.margin-details summary, .margin-closed summary { cursor: pointer; font-size: var(--font-ui-smaller); }
+.margin-card p.margin-quote { text-decoration: none; opacity: .8; }
+.margin-details p { margin: 5px 0 0 12px; color: var(--margin-muted); font-size: var(--font-ui-small); }
+.margin-closed .margin-card { margin-top: 8px; }
+.margin-hint > summary {
+  box-sizing: border-box;
+  width: fit-content;
+  min-height: 34px;
+  padding: 6px 11px;
+  border: 1px solid var(--margin-line);
+  border-radius: 5px;
+  font-size: var(--font-ui-small);
+  font-weight: 600;
+}
+.margin-hint > summary:hover { background: var(--margin-card); }
+.cm-editor .margin-mark {
+  background-color: rgba(177, 128, 49, .12);
+  text-decoration: underline dotted #96713f;
+  text-underline-offset: .22em;
+}
+.cm-editor .margin-mark[data-category="clarity"],
+.cm-editor .margin-mark[data-category="style"] {
+  background-color: rgba(95, 135, 160, .13);
+  text-decoration-color: #668696;
+}
+.theme-dark .cm-editor .margin-mark {
+  background-color: rgba(227, 174, 93, .17);
+  text-decoration-color: #c89b5b;
+}
+.theme-dark .cm-editor .margin-mark[data-category="clarity"],
+.theme-dark .cm-editor .margin-mark[data-category="style"] {
+  background-color: rgba(143, 184, 209, .17);
+  text-decoration-color: #8eb1c5;
+}

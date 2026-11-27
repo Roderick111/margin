@@ -1,0 +1,9 @@
+{
+  "id": "margin",
+  "name": "Margin",
+  "version": "0.3.0",
+  "minAppVersion": "1.11.5",
+  "description": "Deliberate editorial feedback for independent writing.",
+  "author": "Daniel Medina",
+  "isDesktopOnly": true
+}
