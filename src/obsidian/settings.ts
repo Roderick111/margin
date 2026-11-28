@@ -61,12 +61,6 @@ export class MarginSettings extends PluginSettingTab {
         button.setDisabled(false).setButtonText("Refresh models");
       }
     }));
-    new Setting(containerEl).setName("Writing language").addDropdown(dropdown => dropdown
-      .addOptions({ auto: "Detect", en: "English", fr: "French" })
-      .setValue(settings.language).onChange(async value => {
-        if (value === "auto" || value === "en" || value === "fr") settings.language = value;
-        await this.margin.persist();
-      }));
     new Setting(containerEl).setName("Feedback language").addDropdown(dropdown => dropdown
       .addOptions({ same: "Match the passage", en: "English", fr: "French" })
       .setValue(settings.feedbackLanguage).onChange(async value => {
@@ -83,11 +77,66 @@ export class MarginSettings extends PluginSettingTab {
         });
       });
 
+    new Setting(containerEl).setName("Surrounding prose limit")
+      .setDesc("Maximum extra words sent for selections when enabled for a note. A paragraph is only included if it fits.")
+      .addSlider(slider => slider.setLimits(0, 1200, 50).setValue(settings.selectionContextWords)
+        .setDynamicTooltip().onChange(async value => {
+          settings.selectionContextWords = value;
+          await this.margin.persist();
+        }));
+
+    new Setting(containerEl).setName("Offline proofreading").setHeading();
+    new Setting(containerEl).setName("Local language detection").setDesc("Use TinyLD in automatic mode.")
+      .addToggle(toggle => toggle.setValue(settings.detectorEnabled).onChange(async enabled => {
+        settings.detectorEnabled = enabled;
+        this.margin.resetLocal();
+        await this.margin.persist();
+      }));
+    new Setting(containerEl).setName("Local proofreading").setDesc("Use Harper for English and Gramfr for French.")
+      .addToggle(toggle => toggle.setValue(settings.localEnabled).onChange(async enabled => {
+        settings.localEnabled = enabled;
+        this.margin.resetLocal();
+        await this.margin.persist();
+      }));
+    new Setting(containerEl).setName("Show local underlines").addToggle(toggle => toggle
+      .setValue(settings.localHighlights).onChange(async enabled => {
+        settings.localHighlights = enabled;
+        settings.localHighlightsConfigured = true;
+        this.margin.resetLocal();
+        await this.margin.persist();
+      }));
+    new Setting(containerEl).setName("English dialect").addDropdown(dropdown => dropdown
+      .addOptions({ American: "American", British: "British", Canadian: "Canadian", Australian: "Australian" })
+      .setValue(settings.dialect).onChange(async value => {
+        if (value !== "American" && value !== "British" && value !== "Canadian" && value !== "Australian") return;
+        settings.dialect = value;
+        this.margin.resetLocal();
+        await this.margin.persist();
+      }));
+    new Setting(containerEl).setName("Personal dictionary").setDesc("One word per line. Used by local proofreading.")
+      .addTextArea(text => text.setValue(settings.dictionary.join("\n")).onChange(async value => {
+        settings.dictionary = [...new Set(value.split(/\r?\n/).map(word => word.trim()).filter(Boolean))].slice(0, 500);
+        this.margin.resetLocal();
+        await this.margin.persist();
+      }));
+
+    new Setting(containerEl).setName("Ignored finding types").setHeading();
+    const ignored = this.margin.data.ignoredFindingTypes;
+    if (!ignored.length) containerEl.createEl("p", { text: "Use Ignore type on a finding to hide that type across notes." });
+    for (const type of ignored) {
+      new Setting(containerEl).setName(type.label)
+        .addButton(button => button.setButtonText("Restore").onClick(async () => {
+          await this.margin.restoreFindingType(type.key);
+          if (containerEl.isConnected) this.display();
+        }));
+    }
+
     new Setting(containerEl).setName("Local token usage").setHeading();
     if (!Object.keys(usage).length) containerEl.createEl("p", { text: "No usage recorded." });
     for (const [label, total] of Object.entries(usage)) {
       new Setting(containerEl).setName(label).setDesc(
-        `${total.requests} requests · ${total.input} input (${total.cached} cached) · ${total.output} output (${total.reasoning} reasoning)`,
+        `${total.requests} requests · ${total.input} input (${total.cached} cached) · ${total.output} output (${total.reasoning} reasoning)` +
+        (total.latencyMs === undefined ? "" : ` · ${(total.latencyMs / total.requests / 1000).toFixed(1)} s average`),
       );
     }
     new Setting(containerEl).setName("Clear stored feedback")

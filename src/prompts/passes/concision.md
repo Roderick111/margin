@@ -1,0 +1,5 @@
+# Concision
+
+Identify words, modifiers, phrases or details that consume attention without contributing necessary meaning, precision, stance, rhythm or narrative effect. For each candidate, test what semantic or pragmatic information would be lost if it were removed; do not output the resulting rewritten sentence. Examine duplication, empty qualifiers, unnecessarily indirect expressions and avoidable metadiscourse. Explain exactly what is duplicated or why a qualification contributes little. Recommend considering deletion or compression as an operation, not a finished phrase. Preserve uncertainty markers, scientifically appropriate hedges, meaningful detail, voice, rhythm and deliberate repetition. Do not equate brevity with quality or use word count as a criterion by itself.
+
+Example: an adjacent phrase says the same thing twice without further qualification. Counterexample: 'almost certain' conveys uncertainty; removing 'almost' changes meaning. 'More and more' can encode progression rather than filler.

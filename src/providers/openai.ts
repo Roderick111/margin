@@ -1,6 +1,7 @@
 import { z } from "zod";
-import { needsReasoningBudget } from "./models";
-import { reviewSchema, type Prepared } from "../core/review";
+import { isPass, passReviewSchema, providerLimits, requestInput, reviewSchema, type Prepared } from "../core/review";
+import { passInstructions } from "../core/passes";
+import { ReviewRateLimit } from "../core/workshop";
 import type { Usage } from "../core/store";
 
 const usageSchema = z.object({
@@ -18,22 +19,23 @@ const responseSchema = z.object({
   })),
   usage: usageSchema.optional().nullable(),
 });
-type Transport = (body: string, secret: string) => Promise<{ status: number; body: unknown }>;
+type Transport = (body: string, secret: string, signal?: AbortSignal) => Promise<{ status: number; body: unknown }>;
 
-export function openAI(transport: Transport, instructions: string) {
-  return async (prepared: Prepared, secret: string): Promise<{ result: unknown; usage?: Usage }> => {
-    const reasoning = needsReasoningBudget(prepared.model);
+export function openAI(transport: Transport, instructions = "") {
+  return async (prepared: Prepared, secret: string, signal?: AbortSignal): Promise<{ result: unknown; usage?: Usage; latencyMs?: number }> => {
+    const workshop = isPass(prepared);
+    const started = performance.now();
     const response = await transport(JSON.stringify({
       model: prepared.model,
       store: false,
-      instructions,
-      input: JSON.stringify(prepared.input),
-      max_output_tokens: 320 + prepared.input.budget * 320 + (reasoning ? 4096 : 0),
-      ...(reasoning ? { reasoning: { effort: "low" } } : {}),
-      text: { format: { type: "json_schema", name: "margin_review", strict: true, schema: reviewSchema } },
-    }), secret);
+      instructions: workshop ? passInstructions(prepared.passId) : instructions,
+      input: JSON.stringify(requestInput(prepared)),
+      ...providerLimits(prepared),
+      text: { format: { type: "json_schema", name: "margin_review", strict: true, schema: workshop ? passReviewSchema : reviewSchema } },
+    }), secret, signal);
+    const latencyMs = Math.round(performance.now() - started);
     if (response.status === 401 || response.status === 403) throw new Error("OpenAI denied access. Check the selected API key and model.");
-    if (response.status === 429) throw new Error("OpenAI rate limit or quota reached. Check your API account before retrying.");
+    if (response.status === 429) throw new ReviewRateLimit("OpenAI rate limit or quota reached. Check your API account before retrying.");
     if (response.status >= 400) throw new Error(`OpenAI returned HTTP ${response.status}. Check the model or retry.`);
 
     const payload = responseSchema.safeParse(response.body);
@@ -43,7 +45,7 @@ export function openAI(transport: Transport, instructions: string) {
     if (content.some(part => part.type === "refusal")) throw new Error("OpenAI declined this review.");
     const text = content.filter(part => part.type === "output_text").map(part => part.text ?? "").join("");
     try {
-      return { result: JSON.parse(text), usage: payload.data.usage ?? undefined };
+      return { result: JSON.parse(text), usage: payload.data.usage ?? undefined, latencyMs };
     } catch {
       throw new Error("OpenAI returned unreadable feedback. You can retry the review.");
     }

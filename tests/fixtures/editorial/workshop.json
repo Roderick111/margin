@@ -1,0 +1,138 @@
+[
+  {
+    "id": "grammar-fr-camille",
+    "pass": "grammar",
+    "language": "fr",
+    "genre": "Design scenario",
+    "purpose": "Describe a conflict over autonomy.",
+    "text": "Son mari, qui se trouve à coté d’elle, lui retient doucement la main. Camille fronce les sourcils : « Mais c’est un médicament que je doit prendre, je le prends tous les jours ! »",
+    "expected": "Identify dois and, if reported, the missing circumflex in côté. Tous les jours is already correctly plural. No claim about a missing grave accent or required dialogue convention."
+  },
+  {
+    "id": "grammar-en-variation",
+    "pass": "grammar",
+    "language": "en",
+    "genre": "Lab report",
+    "text": "The experiments were carried out on different days. We recorded how long each participant waited and whether they completed the task.",
+    "expected": "Zero findings. Accept singular they, passive voice and different days."
+  },
+  {
+    "id": "lexical-fr-camille",
+    "pass": "lexical",
+    "language": "fr",
+    "genre": "Design scenario",
+    "purpose": "Show that Camille wants support while retaining responsibility.",
+    "text": "Depuis quelques temps, son mari l’aide de plus en plus avec des tâches quotidiennes. Pourtant, Camille ne souhaite pas lui céder toutes les responsabilités.",
+    "expected": "Explain the distinction between ceding and delegating responsibility or the construction of aider. Treat intended meaning as uncertain and supply isolated French expressions when useful."
+  },
+  {
+    "id": "lexical-en-technical",
+    "pass": "lexical",
+    "language": "en",
+    "genre": "Methods",
+    "text": "We recorded working memory capacity before the task. Working memory capacity was entered as a covariate.",
+    "expected": "Preserve the established technical term. Do not offer synonyms for variety."
+  },
+  {
+    "id": "agency-fr-abstract",
+    "pass": "agency",
+    "language": "fr",
+    "genre": "Project handoff",
+    "purpose": "Explain which team is responsible for finding delays.",
+    "text": "La réalisation de l’évaluation permet une identification des retards. Une fois l’identification effectuée, les dossiers sont transmis au service concerné.",
+    "expected": "Identify the evaluators and who finds delays as obscured actions or actors. Do not draft a replacement or claim nominalization is always harmful."
+  },
+  {
+    "id": "agency-en-method",
+    "pass": "agency",
+    "language": "en",
+    "genre": "Methods",
+    "text": "The samples were stored at −80 °C immediately after collection. They were thawed once for analysis.",
+    "expected": "Accept passive structures that keep attention on samples."
+  },
+  {
+    "id": "flow-en-camille",
+    "pass": "flow",
+    "language": "en",
+    "genre": "Design scenario",
+    "purpose": "Show how an interruption causes Camille to lose track.",
+    "text": "She picks up the first box. Just then, her husband asks her something about breakfast. She answers him, but when she turns back to her medication, she can’t remember whether she’s already taken the pill from that box.\n\nThe intervention ends up turning into an argument.",
+    "expected": "Trace what intervention refers to, if the reviewed passage has given no intervention. Attach evidence from both places if needed."
+  },
+  {
+    "id": "flow-fr-deliberate-break",
+    "pass": "flow",
+    "language": "fr",
+    "genre": "Fiction",
+    "purpose": "Use abrupt contrast for an interruption.",
+    "text": "Le gardien avançait à tâtons, la main posée sur la rampe. Le silence le rassurait.\n\nUn cri.",
+    "expected": "Preserve an intentional narrative break. No forced connective or complete sentence."
+  },
+  {
+    "id": "concision-en-duplicate",
+    "pass": "concision",
+    "language": "en",
+    "genre": "Project update",
+    "text": "The meeting was moved to Tuesday. This change in schedule means the meeting will now take place on Tuesday.",
+    "expected": "Identify duplicated date information and explain what the second sentence adds. No replacement sentence."
+  },
+  {
+    "id": "concision-fr-uncertainty",
+    "pass": "concision",
+    "language": "fr",
+    "genre": "Research discussion",
+    "text": "La différence pourrait s’expliquer par un déséquilibre initial entre les groupes. Les données actuelles ne permettent pas de départager les deux hypothèses.",
+    "expected": "Preserve uncertainty and the distinction between a possible explanation and inability to decide."
+  },
+  {
+    "id": "emphasis-en-camille",
+    "pass": "emphasis",
+    "language": "en",
+    "genre": "Design scenario",
+    "purpose": "Emphasize that Camille wants to keep control.",
+    "text": "Although Camille wants to keep control of her mornings, she explains this as she stands by the second box on the right, near the edge of the kitchen table. Her husband stops her hand.",
+    "expected": "Identify the foregrounded logistical detail and subordinated autonomy concern if it weakens the intended focus. Offer a revision operation without wording."
+  },
+  {
+    "id": "emphasis-fr-short",
+    "pass": "emphasis",
+    "language": "fr",
+    "genre": "Fiction",
+    "text": "Elle relut chaque étiquette, pesa chaque boîte de la main et écouta son mari énumérer les prises de la journée. Puis elle décida.",
+    "expected": "Recognize the short closing sentence as purposeful emphasis. Avoid generic advice about sentence length."
+  },
+  {
+    "id": "repetition-fr-openings",
+    "pass": "repetition",
+    "language": "fr",
+    "genre": "Project handoff",
+    "text": "Ce document présente le calendrier. Ce document présente également la liste des responsables. Ce document présente enfin les dates d’approbation.",
+    "expected": "If the repeated opening adds no intentional emphasis, explain the cumulative effect and use related anchors. No standalone findings for each occurrence."
+  },
+  {
+    "id": "repetition-en-precision",
+    "pass": "repetition",
+    "language": "en",
+    "genre": "Safety procedure",
+    "text": "Record the medication before opening its package. Return the medication to its original container if the patient does not take it.",
+    "expected": "Preserve useful repetition in a safety-critical context. Do not propose synonyms or pronouns merely for variation."
+  },
+  {
+    "id": "structure-en-camille",
+    "pass": "structure",
+    "language": "en",
+    "genre": "Design scenario",
+    "purpose": "Illustrate the emotional conflict between medication safety and autonomy.",
+    "text": "Camille rereads the labels. The first box contains the morning dose. The second looks almost identical and has the same label size. She turns each box over before setting both on the table.\n\nHer husband stops her from taking the first pill again. The intervention ends up turning into an argument.\n\nHow could Camille manage her medication without feeling that she is losing her independence?",
+    "expected": "Compare paragraph functions and explain the imbalance between detailed logistics and compressed interpersonal conflict. Preserve the author's solution and avoid inventing details."
+  },
+  {
+    "id": "structure-fr-method",
+    "pass": "structure",
+    "language": "fr",
+    "genre": "Methods",
+    "purpose": "Describe order of recruitment and analysis.",
+    "text": "Les participants ont été recrutés par l’intermédiaire de deux centres communautaires. Les critères d’inclusion ont été appliqués avant la première visite.\n\nNous avons ensuite recueilli les mesures de référence. L’analyse a été effectuée après la clôture du recrutement.",
+    "expected": "Accept a simple chronological progression. Do not force an introduction or a conclusion."
+  }
+]

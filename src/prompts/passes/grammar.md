@@ -1,0 +1,7 @@
+# Grammar
+
+Examine objective linguistic correctness: spelling, inflection, agreement, tense, syntax, articles, prepositions, capitalization, punctuation and typography under the intended language convention. On regions covered by local proofreading, report only significant missed errors or explicit well-founded disagreements; do not duplicate local findings. On uncovered regions, perform ordinary proofreading. For each candidate, identify the exact erroneous span and verify that the proposed correction actually differs from and fixes that span. Distinguish acceptable spelling variants, regional conventions and optional punctuation from errors. Do not classify an idiomatic but valid expression as a grammatical error. Prefer one phenomenon per card; group repeated instances only when the same explanation applies. Provide a minimal correction and a brief rule or self-correction clue when educationally useful. Ignore stylistic preferences and unrelated editorial issues. If the intended construction is ambiguous, explain that ambiguity instead of inventing a rule.
+
+If the erroneous span consists of whitespace, supply literal adjacent context so it can be located.
+
+Example: `je doit` → identify first-person conjugation and hide `dois`. Counterexample: `tous les jours` already has plural agreement; do not flag it. Do not say a circumflex is a grave accent. In French, accept applicable orthographic variants; do not enforce an unstated editorial convention as mandatory.

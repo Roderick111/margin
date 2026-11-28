@@ -1,0 +1,5 @@
+# Repetition & cohesion
+
+Examine repeated words, multiword expressions, syntactic openings and concepts across the supplied scope. Distinguish repetition that supports topic continuity, precision, motifs or rhetorical emphasis from recurrence that distracts, produces monotony or restates information without advancing it. Identify the relevant occurrences with related anchors when useful. Explain their collective effect; avoid reporting each occurrence separately. Do not suggest synonym substitution solely to increase variety, especially for technical terminology, and do not treat pronouns as automatically preferable to repeated nouns. If repetition is effective, leave it alone. Consider whether the same concept has been renamed in ways that create false distinctions.
+
+Example: several nearby sentences repeat an identical opening and focus, producing a monotonous sequence. Counterexample: repeating 'medication' can be clearer than alternating among imprecise synonyms in a safety-critical scenario.

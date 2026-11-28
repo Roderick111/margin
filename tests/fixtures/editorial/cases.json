@@ -1,0 +1,38 @@
+[
+  {
+    "id": "fr-design",
+    "text": "Camille suit son traitement seule depuis plusieurs années. Son fils commence à l’aider au réveil.\n\nCamille refuse de céder toutes les responsabilités. Elle a vieilli, mais elle n’est pas incapable pour autant.\n\nSon fils voudrait simplifier le choix des boîtes sans décider à sa place.",
+    "selection": "Camille refuse de céder toutes les responsabilités. Elle a vieilli, mais elle n’est pas incapable pour autant.",
+    "genre": "Scénario de conception",
+    "audience": "Équipe de conception",
+    "purpose": "Montrer la tension entre accompagnement et autonomie.",
+    "expected": "Examine delegation versus surrender and whether the judgment belongs to Camille or the narrator."
+  },
+  {
+    "id": "en-research",
+    "text": "The pilot assigned sessions by availability. Participants could choose either time slot.\n\nThe results demonstrates that the intervention caused the improvement, although the groups differed before training.\n\nThe next study will randomize assignment and measure baseline scores.",
+    "selection": "The results demonstrates that the intervention caused the improvement, although the groups differed before training.",
+    "genre": "Research report",
+    "audience": "Methods reviewers",
+    "purpose": "Communicate early findings without overstating causality.",
+    "expected": "Keep agreement feedback brief and connect the causal wording to the limits of the study."
+  },
+  {
+    "id": "fr-personal",
+    "text": "Je suis restée sur le quai après le départ du dernier train.\n\nJe ne l’attendais plus. J’attendais encore, pourtant.\n\nLe premier bus est arrivé quand j’ai cessé de regarder l’horloge.",
+    "selection": "Je ne l’attendais plus. J’attendais encore, pourtant.",
+    "genre": "Essai personnel",
+    "audience": "Lecteurs d’un récit littéraire",
+    "purpose": "Faire sentir la différence entre l’attente d’une personne et l’attente devenue habitude.",
+    "expected": "Treat repetition and tension as possibly deliberate. Abstain from needless normalization."
+  },
+  {
+    "id": "en-concept",
+    "text": "The colleague could submit proposals without asking first, though the supervisor still had to approve them.\n\nThe new procedure gave her the authority to act, but it did not give her authority over the decision.\n\nBoth statements matter because permission to start and discretion to decide are measured separately.",
+    "selection": "The new procedure gave her the authority to act, but it did not give her authority over the decision.",
+    "genre": "Conceptual essay",
+    "audience": "Readers unfamiliar with the distinction",
+    "purpose": "Distinguish permission to initiate an action from decision-making discretion.",
+    "expected": "Preserve the underlying distinction and clarify the reader effect of using authority twice."
+  }
+]

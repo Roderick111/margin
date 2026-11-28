@@ -1,0 +1,5 @@
+# Vocabulary & idiom
+
+Identify the concept the writer appears to mean and examine how the chosen words or constructions encode it. Look for meaningful differences of scope, strength, connotation, register and syntactic compatibility; unusual collocations and possible interference from another language. Explain the specific semantic or usage distinction, not merely that wording is awkward. If multiple meanings are plausible, ask which the writer intends. Supply up to three isolated linguistic resources when they teach a distinction the writer may not know. Explain how they differ and give a short independent example when helpful. No interchangeable synonym lists and no sentence rewritten for insertion. A determinate usage error may receive a hidden minimal correction. Do not prefer rarer or more formal vocabulary simply because it sounds sophisticated. Do not introduce conceptual changes under the guise of lexical advice.
+
+Example: `céder toutes les responsabilités` — distinguish giving up responsibility from delegating the execution of a task or retaining autonomy. Counterexample: a precise technical term repeated intentionally is not a vocabulary weakness.

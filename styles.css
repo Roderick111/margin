@@ -32,9 +32,8 @@
 .margin-header { align-items: center; gap: 6px; }
 .margin-sidebar button { padding: 4px 9px; height: auto; min-height: 26px; font-size: var(--font-ui-smaller); }
 .margin-sidebar .margin-muted { color: var(--margin-muted); font-size: var(--font-ui-smaller); margin-top: 9px; }
-.margin-sidebar .margin-primary { font-weight: 650; }
 .margin-feed { display: grid; gap: 10px; }
-.margin-card, .margin-job {
+.margin-card {
   display: grid;
   gap: 7px;
   padding: 10px;
@@ -42,7 +41,22 @@
   border-radius: 6px;
   overflow-wrap: anywhere;
 }
-.margin-job { margin-top: 12px; justify-items: start; }
+.margin-job {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 8px;
+  color: var(--margin-muted);
+  font-size: var(--font-ui-smaller);
+}
+.margin-sidebar .margin-job button {
+  padding: 0;
+  min-height: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  text-decoration: underline;
+}
 .margin-card[data-selected="true"] {
   border-color: var(--margin-language);
   background: var(--margin-selected);
@@ -121,3 +135,109 @@
   background-color: rgba(143, 184, 209, .17);
   text-decoration-color: #8eb1c5;
 }
+
+.margin-sidebar .margin-language-control {
+  flex: 0 0 auto;
+  width: auto;
+  height: 26px;
+  font-size: var(--font-ui-smaller);
+  color: var(--margin-muted);
+}
+
+.margin-card .margin-local-suggestion {
+  color: var(--margin-muted);
+  font-size: var(--font-ui-smaller);
+}
+
+.margin-writing-context {
+  margin-top: 8px;
+  color: var(--margin-muted);
+  font-size: var(--font-ui-smaller);
+}
+.margin-writing-context summary { cursor: pointer; }
+.margin-writing-context label { display: grid; gap: 4px; margin-top: 8px; }
+.margin-writing-context input:not([type="checkbox"]), .margin-writing-context textarea { width: 100%; }
+.margin-writing-context .margin-surroundings { display: flex; align-items: baseline; }
+.margin-resources { display: grid; gap: 8px; margin: 5px 0 0 12px; }
+.margin-resources dt { font-weight: 650; }
+.margin-resources dd { margin: 2px 0 0; color: var(--margin-muted); }
+.margin-resource-example { display: block; font-style: italic; }
+
+.margin-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: auto;
+  padding-bottom: 12px;
+}
+.margin-workshop { flex: 0 0 auto; min-width: 0; }
+.margin-header { justify-content: space-between; }
+.margin-scope { display: inline-flex; gap: 2px; }
+.margin-sidebar .margin-scope button[aria-pressed="true"] {
+  background: var(--margin-selected);
+  color: var(--margin-ink);
+}
+.margin-list-heading, .margin-batch, .margin-result-header, .margin-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.margin-list-heading {
+  margin: 12px 0 4px;
+  color: var(--margin-muted);
+  font-size: var(--font-ui-smaller);
+}
+.margin-list-heading > :first-child { font-weight: 650; }
+.margin-pass-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.margin-pass-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 4px;
+  align-items: center;
+  padding: 2px 0;
+  border-radius: 4px;
+}
+.margin-pass-list li[data-current="true"] { background: var(--margin-card); }
+.margin-sidebar .margin-pass-name {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  padding-inline: 5px;
+  text-overflow: ellipsis;
+  text-align: left;
+  white-space: nowrap;
+  background: transparent;
+  box-shadow: none;
+}
+.margin-sidebar .margin-pass-name:hover { background: var(--margin-selected); }
+.margin-sidebar .margin-pass-name[aria-pressed="true"] { font-weight: 650; }
+.margin-sidebar .margin-run { min-width: 2.85rem; padding-inline: 5px; }
+.margin-sidebar .margin-pass-status, .margin-batch, .margin-pagination {
+  font-size: var(--font-ui-smaller);
+  color: var(--margin-muted);
+}
+.margin-pass-status { white-space: nowrap; }
+.margin-batch { margin: 7px 0; justify-content: flex-start; }
+.margin-results {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding-top: 9px;
+  border-top: 1px solid var(--margin-line);
+}
+@media (min-height: 680px) {
+  .margin-results { overflow-y: auto; min-height: 120px; }
+}
+.margin-result-header { font-size: var(--font-ui-small); }
+.margin-pagination button { padding: 2px 7px; min-height: 24px; }
+.margin-results > .margin-closed { margin-top: 12px; }
+.margin-history-run { margin: 7px 0 0 8px; }
+.margin-evidence { display: grid; justify-items: start; }
